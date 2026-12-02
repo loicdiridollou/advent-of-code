@@ -10,6 +10,9 @@ node_modules
 /2023/**/*.txt
 /2024/**/input.txt
 /2025/**/input.txt
+/2026/**/input.txt
+/2026/scripts
+/2026/template
 venv/
 
 # rust

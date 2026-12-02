@@ -1,24 +1,27 @@
 use std::collections::HashMap;
 
 pub fn solve(_input: &str) -> String {
-    let arr = _input
-        .trim()
-        .split('\n')
-        .map(|c| c.parse::<i32>().unwrap())
-        .collect::<Vec<i32>>();
+    let arr = _input.trim().split('\n').collect::<Vec<&str>>();
 
-    let mut map: HashMap<i32, usize> = HashMap::new();
+    let mut map: HashMap<&str, usize> = HashMap::default();
 
     for val in arr {
-        *map.entry(val).or_insert(0) += 1;
+        map.entry(val)
+            .and_modify(|c| {
+                *c += 1;
+            })
+            .or_insert(1);
     }
 
     let mut entries: Vec<_> = map.iter().collect();
-    entries.sort_unstable_by(|a, b| b.1.cmp(a.1));
+    entries.sort_by_key(|a| a.1);
 
-    let top_three = &entries[(entries.len() - 3)..];
+    let top_three = &entries[..entries.len().min(3)];
 
-    (top_three[0].0 * top_three[1].0 * top_three[2].0).to_string()
+    (top_three[0].0.parse::<i32>().unwrap()
+        * top_three[1].0.parse::<i32>().unwrap()
+        * top_three[2].0.parse::<i32>().unwrap())
+    .to_string()
 }
 
 #[cfg(test)]

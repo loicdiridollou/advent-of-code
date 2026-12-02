@@ -14,6 +14,23 @@ chosen to learn Typescript. For 2024 and 2025, we will do AoC in rust.
 
 ## Table of Contents
 
+### 2026
+
+|  Day   |   Title    |                                    Directory                                    | Stars |
+| :----: | :--------: | :-----------------------------------------------------------------------------: | :---: |
+| Day 1  | Dusty Shed | [Dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day01/) | ⭐️⭐️  |
+| Day 2  |            |                                                                                 |       |
+| Day 3  |            |                                                                                 |       |
+| Day 4  |            |                                                                                 |       |
+| Day 5  |            |                                                                                 |       |
+| Day 6  |            |                                                                                 |       |
+| Day 7  |            |                                                                                 |       |
+| Day 8  |            |                                                                                 |       |
+| Day 9  |            |                                                                                 |       |
+| Day 10 |            |                                                                                 |       |
+| Day 11 |            |                                                                                 |       |
+| Day 12 |            |                                                                                 |       |
+
 ### 2025
 
 |  Day   |        Title        |                                    Directory                                    | Stars |

@@ -48,10 +48,15 @@ pub fn solve(_input: &str) -> String {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = "";
+    const EXAMPLE: &str = "rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???";
 
     #[test]
     fn example() {
-        assert_eq!(solve(EXAMPLE), "");
+        assert_eq!(solve(EXAMPLE), "16");
     }
 }

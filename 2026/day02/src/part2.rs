@@ -60,10 +60,10 @@ pub fn solve(_input: &str) -> String {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = "";
+    const EXAMPLE: &str = "vrvbvg";
 
     #[test]
     fn example() {
-        assert_eq!(solve(EXAMPLE), "");
+        assert_eq!(solve(EXAMPLE), "33");
     }
 }

@@ -1,0 +1,9 @@
+[package]
+name = "day05"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+common.workspace = true
+itertools = "0.15.0"
+regex = "1.13.2"

@@ -2,7 +2,46 @@ use std::collections::HashSet;
 
 use regex::Regex;
 
-fn apply_instruction(instr: &str, mut screen: i32) -> i32 {
+#[derive(Default, Clone)]
+struct Engine {
+    value: i32,
+}
+
+impl Engine {
+    fn apply(&mut self, op: &Op) {
+        let next = match op {
+            Op::Append(value) => self.value * 10 + value,
+            Op::Multiply(value) => self.value * value,
+            Op::Divide(value) => self.value / value,
+            Op::Replace {
+                target,
+                replacement,
+            } => self
+                .value
+                .to_string()
+                .replace(&target.to_string(), &replacement.to_string())
+                .parse::<i32>()
+                .unwrap(),
+            Op::Octalize => format!("{:o}", self.value).parse::<i32>().unwrap(),
+            Op::Backspace => self.value / 10,
+        };
+        if next <= 9999 {
+            self.value = next;
+        }
+    }
+}
+
+#[derive(Debug)]
+enum Op {
+    Append(i32),
+    Multiply(i32),
+    Divide(i32),
+    Replace { target: i32, replacement: i32 },
+    Octalize,
+    Backspace,
+}
+
+fn parse_instructions(instructions: Vec<&str>) -> Vec<Op> {
     let reg_press = Regex::new(r"^\[(.{1})\]$").unwrap();
     let multiply = Regex::new(r"^\[\*(.*)\]$").unwrap();
     let divide = Regex::new(r"^\[\/(.*)\]$").unwrap();
@@ -10,91 +49,88 @@ fn apply_instruction(instr: &str, mut screen: i32) -> i32 {
     let oct = Regex::new(r"^\[oct]$").unwrap();
     let bksp = Regex::new(r"^\[bksp]$").unwrap();
 
-    let old_screen = screen;
+    let mut parsed: Vec<Op> = vec![];
 
-    match instr {
-        s if reg_press.is_match(s) => {
-            screen = screen * 10
-                + (reg_press
+    for instr in instructions {
+        match instr {
+            s if reg_press.is_match(s) => parsed.push(Op::Append(
+                reg_press
                     .captures(instr)
                     .unwrap()
                     .get(1)
                     .map(|c| c.as_str())
                     .unwrap()
                     .parse::<i32>()
-                    .unwrap())
-        }
+                    .unwrap(),
+            )),
 
-        s if multiply.is_match(s) => {
-            screen *= multiply
-                .captures(instr)
-                .unwrap()
-                .get(1)
-                .map(|c| c.as_str())
-                .unwrap()
-                .parse::<i32>()
-                .unwrap()
-        }
+            s if multiply.is_match(s) => parsed.push(Op::Multiply(
+                multiply
+                    .captures(instr)
+                    .unwrap()
+                    .get(1)
+                    .map(|c| c.as_str())
+                    .unwrap()
+                    .parse::<i32>()
+                    .unwrap(),
+            )),
 
-        s if divide.is_match(s) => {
-            screen /= divide
-                .captures(instr)
-                .unwrap()
-                .get(1)
-                .map(|c| c.as_str())
-                .unwrap()
-                .parse::<i32>()
-                .unwrap()
-        }
+            s if divide.is_match(s) => parsed.push(Op::Divide(
+                divide
+                    .captures(instr)
+                    .unwrap()
+                    .get(1)
+                    .map(|c| c.as_str())
+                    .unwrap()
+                    .parse::<i32>()
+                    .unwrap(),
+            )),
 
-        s if replace.is_match(s) => {
-            let to_remove = replace
-                .captures(instr)
-                .unwrap()
-                .get(1)
-                .map(|c| c.as_str())
-                .unwrap();
-            let to_replace = replace
-                .captures(instr)
-                .unwrap()
-                .get(2)
-                .map(|c| c.as_str())
-                .unwrap();
+            s if replace.is_match(s) => {
+                let to_remove = replace
+                    .captures(instr)
+                    .unwrap()
+                    .get(1)
+                    .map(|c| c.as_str().parse::<i32>().unwrap())
+                    .unwrap();
+                let to_replace = replace
+                    .captures(instr)
+                    .unwrap()
+                    .get(2)
+                    .map(|c| c.as_str().parse::<i32>().unwrap())
+                    .unwrap();
 
-            screen = screen
-                .to_string()
-                .replace(to_remove, to_replace)
-                .parse::<i32>()
-                .unwrap();
+                parsed.push(Op::Replace {
+                    target: to_remove,
+                    replacement: to_replace,
+                });
+            }
+            s if oct.is_match(s) => parsed.push(Op::Octalize),
+            s if bksp.is_match(s) => parsed.push(Op::Backspace),
+            _ => println!("Unknown format: {instr}"),
         }
-        s if oct.is_match(s) => screen = format!("{:o}", screen).parse::<i32>().unwrap(),
-        s if bksp.is_match(s) => screen = screen.div_euclid(10),
-        _ => println!("Unknown format: {instr}"),
     }
-
-    if screen > 9999 {
-        screen = old_screen;
-    }
-
-    screen
+    parsed
 }
 
 pub fn solve(_input: &str) -> String {
     let instructions = _input.split(' ').collect::<Vec<&str>>();
+    let parsed_instructions = parse_instructions(instructions);
 
     let mut all_nums: HashSet<i32> = HashSet::new();
 
-    let mut queue: Vec<i32> = vec![0];
+    let mut queue: Vec<Engine> = vec![Engine { value: 0 }];
 
     while !queue.is_empty() {
-        let curr = queue[0];
+        let curr = queue[0].clone();
         queue = queue[1..].to_vec();
 
-        for button in instructions.iter() {
-            let new_val = apply_instruction(button, curr);
-            if !all_nums.contains(&new_val) {
-                all_nums.insert(new_val);
-                queue.push(new_val);
+        for button in parsed_instructions.iter() {
+            let mut curr = curr.clone();
+            curr.apply(button);
+            if !all_nums.contains(&curr.value) {
+                all_nums.insert(curr.value);
+                queue.push(curr);
             };
         }
     }

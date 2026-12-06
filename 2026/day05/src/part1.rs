@@ -96,10 +96,10 @@ pub fn solve(_input: &str) -> String {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = "";
+    const EXAMPLE: &str = "[9] [*9] [/2] [1->9] [oct] [bksp]";
 
     #[test]
     fn example() {
-        assert_eq!(solve(EXAMPLE), "");
+        assert_eq!(solve(EXAMPLE), "4268");
     }
 }

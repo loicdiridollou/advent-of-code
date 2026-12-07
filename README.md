@@ -10,7 +10,7 @@ This repository compiles all the solutions for the daily problems of the
 I am using this opportunity to work on my Go skills as I don't usually write Go
 for work. I get to learn more on the structure, performance and speeding up
 abilities of Go compared to other languages I write code in. For 2023 I have
-chosen to learn Typescript. For 2024 and 2025, we will do AoC in rust.
+chosen to learn Typescript. For 2024, 2025 and 2026, we will do AoC in rust.
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@ chosen to learn Typescript. For 2024 and 2025, we will do AoC in rust.
 | Day 4  |    Perilous Pier     | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day04/) | ⭐️⭐️  |
 | Day 5  |   Rhythmic Factory   | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day05/) | ⭐️⭐️  |
 | Day 6  |  Obscured Airfield   | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day06/) | ⭐️⭐️  |
-| Day 7  |                      |                                                                                 |       |
+| Day 7  |     Laval Flows      | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day07/) |  ⭐️   |
 | Day 8  |                      |                                                                                 |       |
 | Day 9  |                      |                                                                                 |       |
 | Day 10 |                      |                                                                                 |       |

@@ -23,7 +23,7 @@ chosen to learn Typescript. For 2024 and 2025, we will do AoC in rust.
 | Day 3  |     Foggy Forest     | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day03/) | ⭐️⭐️  |
 | Day 4  |    Perilous Pier     | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day04/) | ⭐️⭐️  |
 | Day 5  |   Rhythmic Factory   | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day05/) | ⭐️⭐️  |
-| Day 6  |                      |                                                                                 |       |
+| Day 6  |  Obscured Airfield   | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day06/) | ⭐️⭐️  |
 | Day 7  |                      |                                                                                 |       |
 | Day 8  |                      |                                                                                 |       |
 | Day 9  |                      |                                                                                 |       |

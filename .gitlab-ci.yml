@@ -64,3 +64,13 @@ ci-rust:
   stage: ci-rust
   script:
     - cargo test > report.xml
+
+ci-rust-2026:
+  image: rust:latest
+  only:
+    changes:
+      - 2026/**/*
+  stage: ci-rust
+  script:
+    - cd 2026
+    - cargo test --workspace

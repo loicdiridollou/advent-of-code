@@ -24,8 +24,8 @@ chosen to learn Typescript. For 2024, 2025 and 2026, we will do AoC in rust.
 | Day 4  |    Perilous Pier     | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day04/) | ⭐️⭐️  |
 | Day 5  |   Rhythmic Factory   | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day05/) | ⭐️⭐️  |
 | Day 6  |  Obscured Airfield   | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day06/) | ⭐️⭐️  |
-| Day 7  |     Laval Flows      | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day07/) |  ⭐️   |
-| Day 8  |                      |                                                                                 |       |
+| Day 7  |     Laval Flows      | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day07/) | ⭐️⭐️  |
+| Day 8  |      Word Pass       | [dir](https://gitlab.com/loicdiridollou/advent-of-code/-/blob/main/2026/day08/) | ⭐️⭐️  |
 | Day 9  |                      |                                                                                 |       |
 | Day 10 |                      |                                                                                 |       |
 | Day 11 |                      |                                                                                 |       |

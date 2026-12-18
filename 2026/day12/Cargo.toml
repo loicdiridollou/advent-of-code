@@ -1,0 +1,8 @@
+[package]
+name = "day12"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+common.workspace = true
+rustc-hash = "2.1.4"

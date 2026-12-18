@@ -100,6 +100,15 @@ name = "day11"
 version = "0.1.0"
 dependencies = [
  "common",
+ "regex",
+]
+
+[[package]]
+name = "day12"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "rustc-hash",
 ]
 
 [[package]]
